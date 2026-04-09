@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이미지 갤러리</title>
+    <!-- Noto Sans KR 폰트 추가 (Light 300 굵기) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #ffffff; /* 흰색 배경 */
+            color: #1f2937; /* 어두운 회색 글씨 */
+        }
+        
+        /* 이름 폰트용 커스텀 스타일 추가 */
+        .title-font {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-weight: 300; /* Light 굵기 */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans bg-white">
+
+    <!-- 헤더 (스크롤 시 사라지도록 sticky 제거, 투명도 제거) -->
+    <header class="py-12 px-6 text-center border-b border-gray-200 bg-white flex flex-col items-center justify-center">
+        <!-- 로고 이미지 크기 대폭 확대 (h-24 md:h-32 -> h-40 md:h-56 lg:h-64) -->
+        <img src="./로고타입.png" alt="Over the Lines 로고" class="h-40 md:h-56 lg:h-64 mb-4 object-contain">
+        <!-- 부제목 변경: Times 서체, 이탤릭체 적용 -->
+        <p class="text-gray-500 italic text-xl md:text-2xl" style="font-family: 'Times New Roman', Times, serif;">Over the Lines</p>
+    </header>
+
+    <!-- 메인 갤러리 영역 -->
+    <main class="flex-grow p-4 md:p-8 max-w-[1600px] mx-auto w-full">
+        <!-- 반응형 그리드: 모바일 2열 ~ PC 5열 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6" id="image-grid">
+            <!-- 자바스크립트를 통해 이미지 카드들이 이곳에 렌더링됩니다 -->
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="py-6 text-center text-gray-500 border-t border-gray-200 mt-auto">
+        <p>&copy; 2026 Image Gallery. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 알려주신 1번부터 40번까지의 개별 이미지 이름 목록
+        const customTitles = [
+            "어쿠스틱기타",
+            "일렉기타",
+            "베이스",
+            "바이올린",
+            "비올라",
+            "첼로",
+            "콘트라베이스",
+            "피아노",
+            "소스테누토 페달",
+            "댐퍼 페달",
+            "우나코르다 페달",
+            "현",
+            "활",
+            "지압",
+            "호흡",
+            "이완",
+            "업 보우",
+            "다운 보우",
+            "보잉-스타카토",
+            "보잉-스피카토",
+            "보잉-레가토",
+            "논 레가토",
+            "어택",
+            "비브라토",
+            "쉬프팅",
+            "피치카토",
+            "글리산도",
+            "보이싱",
+            "스트로크",
+            "피킹",
+            "핑거스타일",
+            "아르페지오",
+            "풀링오프",
+            "해머링 온",
+            "슬라이드",
+            "글리스",
+            "벤딩",
+            "퍼커시브",
+            "팜 뮤트",
+            "슬랩",
+            "에스프레시보",
+            "엘레지",
+            "돌체",
+            "콘 아니마",
+            "아파시오나토",
+            "아지타토",
+            "그라베",
+            "그란디오소",
+            "엘레바토",
+            "엘레간테"
+        ];
+
+        // 1번부터 50번까지의 설명 목록
+        const customDescriptions = [
+            "비어 있는 몸체(울림통)를 통해 줄의 진동을 자연적으로 증폭시켜 따뜻하고 풍부한 소리를 내는 발현악기다",
+            "줄의 진동을 전기 신호로 변환한 뒤 앰프를 통해 소리를 증폭하며, 다양한 이펙터를 활용해 다채로운 음색을 만드는 현악기다",
+            "낮은 음역대를 담당하며 드럼과 함께 리듬의 뼈대를 형성하고 음악의 화성적 기초를 잡아주는 저음용 기타이다",
+            "현악기 중 가장 높은 음역대를 담당하며, 화려하고 섬세한 표현력이 특징인 오케스트라의 핵심적인 찰현악기다",
+            "바이올린보다 조금 더 크고 낮은 음역을 가지며, 특유의 어둡고 포근한 음색으로 고음과 저음 사이를 채워주는 악기다",
+            "깊고 풍부한 중저음이 매력적인 대형 찰현악기로, 연주자가 앉아서 악기를 무릎 사이에 고정한 채 연주한다",
+            "현악기 중 크기가 가장 크고 낮은 소리를 내며, 웅장한 저음을 통해 음악 전체의 무게감과 안정감을 더해준다",
+            "건반을 누르면 해머가 줄을 때려 소리를 내는 유건 타현악기로, 넓은 음역대와 풍부한 표현력 덕분에 '악기의 제왕'이라 불린다",
+            "특정 건반을 누른 상태에서 밟으면 그 음들만 길게 울리게 하고, 이후에 치는 음들에는 영향을 주지 않는 가운데 페달이다",
+            "밟는 동안 모든 줄의 진동 억제 장치가 떨어져 연주하는 모든 음이 길게 울리고 풍성한 잔향이 남게 하는 가장 오른쪽 페달이다",
+            "건반의 타격 위치나 거리를 조절하여 전체적인 음량을 줄이고 보다 부드럽고 섬세한 음색을 만드는 가장 왼쪽 페달이다",
+            "악기의 몸통 위에 팽팽하게 매여 진동을 통해 소리의 근원이 되는 줄을 의미한다",
+            "말총을 막대에 매어 현과 마찰시킴으로써 지속적인 소리를 만들어내는 도구이다",
+            "정확한 음정과 깨끗한 소리를 얻기 위해 왼손 손가락으로 현을 누르는 적절한 압력을 말한다",
+            "음악의 흐름에 맞춰 숨을 조절하며 몸의 리듬과 연주를 일치시키는 필수적인 과정이다",
+            "불필요한 근육의 긴장을 풀고 몸을 유연하게 만들어 자연스럽고 효율적인 연주 상태를 유지하는 행위이다",
+            "활의 끝(Tip) 부분에서 밑부분(Frog) 방향으로 밀어 올리며 연주하는 방식이다",
+            "활의 밑부분에서 끝부분 방향으로 끌어 내리며 연주하는 방식이다",
+            "한 활 안에서 혹은 활을 바꾸며 음을 짧고 명확하게 끊어서 연주하는 기법이다",
+            "활이 현 위에서 가볍게 튀어 오르도록 조절하여 통통 튀는 음색을 만드는 기법이다",
+            "여러 개의 음을 끊어짐 없이 한 활에 담아 부드럽게 이어서 연주하는 기법이다",
+            "각 음을 부드럽게 잇지 않고 명확히 분리하여 연주하되, 스타카토보다는 음의 길이를 충분히 가져가는 기법이다",
+            "음이 시작되는 순간 활의 압력과 속도를 조절하여 소리의 첫머리에 강세나 성격을 부여하는 행위이다",
+            "손가락 끝의 미세한 움직임으로 음의 높낮이를 빠르게 떨어 풍성한 울림과 감정을 더하는 기법이다",
+            "다른 음역대를 연주하기 위해 지판 위에서 왼손의 위치를 위아래로 재빠르게 옮기는 동작이다",
+            "활을 사용하는 대신 손가락으로 현을 직접 튕겨서 짧고 경쾌한 소리를 내는 연주법이다",
+            "한 음에서 다른 음으로 이동할 때 손가락을 지판에서 떼지 않고 미끄러뜨려 그 사이의 모든 음을 연속적으로 내는 기법이다",
+            "코드의 구성음을 어떤 순서와 높이로 배치하느냐에 따라 소리의 색깔과 질감을 결정하는 방식이다",
+            "피크나 손가락으로 여러 줄을 한꺼번에 위아래로 휘둘러 리듬감 있는 화음을 만드는 기본 동작이다",
+            "피크를 사용하여 개별 현을 정교하게 튕겨냄으로써 명료하고 날카로운 소리를 얻는 기법이다",
+            "피크 대신 손가락 전체를 사용하여 멜로디, 화음, 베이스를 동시에 연주하는 독립적인 연주 방식이다",
+            "코드의 구성음을 한꺼번에 소리 내지 않고 차례대로 하나씩 풀어서 펼치듯 연주하는 기법이다",
+            "현을 누르던 손가락을 퉁기듯 떼어내어 별도의 피킹 없이 낮은 음을 소리 내는 기술이다",
+            "현을 튕긴 후 왼손가락으로 지판을 강하게 때려 눌러서 더 높은 음을 만들어내는 기법이다",
+            "줄을 누른 상태에서 지판 위를 미끄러지듯 이동하여 특정 음까지 매끄럽게 연결하는 기술이다",
+            "한 음에서 다른 음으로, 혹은 불특정 위치로 빠르게 미끄러지며 소리를 연결하는 표현법이다",
+            "현을 위나 아래로 밀어 올려 줄의 장력을 변화시킴으로써 음정을 유연하게 높이는 기법이다",
+            "기타의 줄이나 몸통을 손바닥 혹은 손가락으로 두드려 타악기 같은 리듬 효과를 내는 연주법이다",
+            "피킹하는 손의 날 부분을 브릿지 근처 줄에 살짝 대어 소리를 짧고 묵직하게 억제하는 기술이다",
+            "엄지손가락으로 줄을 강하게 때려 금속성 있고 강렬한 타격음을 만들어내는 기법이다",
+            "연주자의 내밀한 감정을 선율 마다 풍부하게 실어 듣는 이의 마음을 깊게 울리는 표현",
+            "마치 누군가를 애도하듯 슬픔과 비통함이 서린 처연한 분위기를 자아내는 비가적 연주",
+            "사탕처럼 달콤하고 비단처럼 매끄러운 느낌을 살려 듣는 이에게 편안함과 부드러움을 주는 기법",
+            "음악에 생기를 불어넣어 연주자의 영혼이 살아 숨 쉬는 듯 활기차고 생동감 있게 표현하는 방식",
+            "뜨거운 심장의 고동을 느끼듯 강렬하고 휘몰아치는 열정적인 에너지를 활에 싣는 연주",
+            "격앙된 감정과 요동치는 마음을 표현하기 위해 빠르고 긴박하게 몰아붙이며 긴장감을 만드는 기법",
+            "한 치의 가벼움도 허용하지 않는 엄숙함과 묵직한 무게감으로 장중하고도 깊은 울림을 전하는 방식",
+            "드넓은 대지나 거대한 건축물처럼 당당한 기개와 웅장한 스케일로 소리를 넓게 펼쳐내는 연주",
+            "고결한 정신과 숭고함을 잃지 않으면서 소리를 한층 고상하고 품위 있게 끌어올려 표현하는 방식",
+            "억지스럽지 않은 자연스러운 흐름 속에 우아함과 세련미를 곁들여 품격 있는 아름다움을 전하는 연주"
+        ];
+
+        // 전체 50장을 목표로 하므로, 배열 길이를 50으로 변경했습니다.
+        // 현재 폴더에 없는 28번~50번 이미지는 자동으로 '이미지 준비중' 표시가 나타납니다.
+        const sampleImages = Array.from({ length: 50 }, (_, i) => {
+            // 01, 02... 50 형태로 숫자 포맷팅
+            const num = String(i + 1).padStart(2, '0');
+            // customTitles 배열에 이름이 있으면 그 이름을 쓰고, 없으면 '픽토그램 번호'로 표시합니다.
+            const imageTitle = i < customTitles.length ? customTitles[i] : `픽토그램 ${num}`;
+            const imageDesc = i < customDescriptions.length ? customDescriptions[i] : '';
+            
+            return {
+                id: i + 1,
+                title: imageTitle,
+                description: imageDesc,
+                // HTML 파일과 같은 폴더에 이미지가 있다고 가정합니다.
+                src: `./픽토그램_최종_이미지-${num}.png`
+            };
+        });
+
+        const gridContainer = document.getElementById('image-grid');
+
+        // 이미지 카드를 생성하여 그리드에 추가하는 함수
+        function renderImages() {
+            sampleImages.forEach(imageData => {
+                const card = document.createElement('div');
+                // aspect-square(1:1 비율), 테두리 및 그림자 제거, 모서리 살짝 둥글게(rounded-md)
+                card.className = 'image-card relative rounded-md overflow-hidden aspect-square group cursor-pointer';
+                
+                // 카드 내부 HTML 구조 (video 대신 img 태그 사용)
+                // 이미지가 없을 경우 onerror를 통해 '이미지 준비중' SVG 이미지를 보여줍니다.
+                card.innerHTML = `
+                    <img 
+                        src="${imageData.src}" 
+                        alt="${imageData.title}" 
+                        class="w-full h-full object-cover"
+                        onerror="this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns%3D\\'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg\\' width%3D\\'100%25\\' height%3D\\'100%25\\' viewBox%3D\\'0 0 100 100\\'%3E%3Crect fill%3D\\'%23f3f4f6\\' width%3D\\'100\\' height%3D\\'100\\'%2F%3E%3Ctext x%3D\\'50\\' y%3D\\'50\\' font-family%3D\\'sans-serif\\' font-size%3D\\'10\\' text-anchor%3D\\'middle\\' alignment-baseline%3D\\'middle\\' fill%3D\\'%239ca3af\\'%3E이미지 준비중%3C%2Ftext%3E%3C%2Fsvg%3E'"
+                    >
+
+                    <!-- 호버 시 70% 불투명도의 어두운 오버레이로 변경 (기존 60% -> 70%) -->
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+
+                    <!-- 이미지 제목 (중앙 하단 배치, 반응형 여백 조절) -->
+                    <!-- pb-2로 바닥쪽으로 더 내리고, 설명 텍스트가 위로 올라가도록 구조를 변경했습니다. -->
+                    <div class="absolute inset-0 flex items-end justify-center opacity-100 group-hover:opacity-0 transition-opacity duration-300 pointer-events-none px-2 pb-2">
+                        <h3 class="text-xs sm:text-sm title-font text-black text-center line-clamp-2">${imageData.title}</h3>
+                    </div>
+
+                    <!-- 이미지 설명 (텍스트가 제목 위치와 겹치지 않게 패딩 조절) -->
+                    <!-- 상단 여백을 주어 중앙에서 약간 위쪽으로 배치되도록 하여 겹침 방지 -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none px-3 md:px-5 pt-2 pb-6">
+                        <p class="text-[10px] sm:text-xs title-font text-white text-center break-keep leading-relaxed">${imageData.description}</p>
+                    </div>
+                `;
+
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // 페이지 로드 완료 시 렌더링 실행
+        document.addEventListener('DOMContentLoaded', renderImages);
+
+    </script>
+</body>
+</html>
